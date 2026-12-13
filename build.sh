@@ -432,7 +432,7 @@ update_feeds() {
 }
 
 download_toolchain() {
-    echo ""
+    return 0   # 跳过预编译工具链（版本与锁定的 OpenWrt 不匹配，改为源码编译）
     echo "=== Trying precompiled toolchain ==="
     TOOLCHAIN_URL="https://downloads.openwrt.org/snapshots/targets/${TARGET}/${SUBTARGET}/"
     TOOLCHAIN_FILE=$(curl -sL "$TOOLCHAIN_URL" 2>/dev/null | grep -oP 'openwrt-toolchain[^"]+tar\.zst' | head -1)
